@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>FoodFrenzy</title>
+    <link rel="icon" type="image/x-icon" href="./Images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <style>
+        /* Same CSS as you provided */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #222;
+            color: #fff;
+        }
+        .contact {
+            position: relative;
+            min-height: 100vh;
+            padding: 50px 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: #222;
+        }
+        .contact .content h2 {
+            font-size: 3em;
+            color: #FFFFFF;
+            font-weight: 500;
+            margin-bottom: 0.3em;
+        }
+        .contact .content p {
+            color: #FFFFFF;
+            font-size: 1.1em;
+            font-weight: 300;
+            max-width: 700px;
+            text-align: center;
+            margin: 0 auto 35px auto;
+        }
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 50px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .contactInfo {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 320px;
+        }
+        .contactInfo .box {
+            position: relative;
+            padding: 20px 0;
+            display: flex;
+            cursor: pointer;
+            gap: 20px;
+        }
+        .contactInfo .box .icon {
+            position: relative;
+            min-width: 60px;
+            height: 60px;
+            background: repeating-conic-gradient(from 27.5deg, crimson 0%, crimson 10%, transparent 10%, transparent 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+        }
+        .contactInfo .box .icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-conic-gradient(from 117.5deg, crimson 0%, crimson 10%, transparent 10%, transparent 50%);
+            border-radius: 12px;
+        }
+        .contactInfo .box .icon::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #222;
+            border-radius: 9px;
+        }
+        .contactInfo .box .icon i {
+            position: relative;
+            z-index: 100;
+            color: crimson;
+            font-size: 1.5em;
+        }
+        .contactInfo .box .text {
+            display: flex;
+            flex-direction: column;
+            font-size: 1.1em;
+            color: #fff;
+        }
+        .contactInfo .box .text h3 {
+            font-weight: 600;
+            color: crimson;
+            margin-bottom: 5px;
+        }
+        .contactInfo .box .text p {
+            margin: 0;
+            font-weight: 400;
+        }
+        .contactInfo .txt {
+            color: #fff;
+            margin-top: 50px;
+            font-weight: 600;
+            border-left: 50px solid crimson;
+            padding-left: 10px;
+            line-height: 1em;
+            font-size: 1.1em;
+        }
+        .contactInfo .sci {
+            display: flex;
+            gap: 30px;
+            margin-top: 25px;
+            padding-left: 0;
+            list-style: none;
+        }
+        .contactInfo .sci li a {
+            color: #fff;
+            font-size: 1.5em;
+            transition: 0.25s;
+            display: inline-block;
+        }
+        .contactInfo .sci li a:hover {
+            color: crimson;
+            filter: drop-shadow(0 0 5px crimson);
+        }
+
+        .contactForm {
+            position: relative;
+            width: 40%;
+            background: repeating-conic-gradient(from 0deg, crimson 0%, crimson 10%, transparent 10%, transparent 50%);
+            animation: animate 6s linear infinite;
+            padding: 60px;
+            min-width: 320px;
+            border-radius: 18px;
+            box-shadow: 0 0 12px crimson;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .contactForm::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-conic-gradient(from 0deg, crimson 0%, crimson 10%, transparent 10%, transparent 50%);
+            animation: animate 20s linear infinite;
+            animation-delay: -1.5s;
+            z-index: 1;
+        }
+        .contactForm::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 20px solid #222;
+            background: #333;
+            z-index: 2;
+        }
+        @keyframes animate {
+            0% {
+                --a: 0deg;
+            }
+            100% {
+                --a: 3600deg;
+            }
+        }
+        form {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+        }
+        form h2 {
+            font-size: 2em;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 30px;
+            user-select: none;
+        }
+        .inputBox {
+            position: relative;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .inputBox input,
+        .inputBox textarea {
+            width: 100% !important;
+            padding: 10px 8px;
+            font-size: 1.1em;
+            margin: 10px 0;
+            border: none;
+            background: transparent;
+            border-bottom: 2px solid crimson;
+            color: #fff;
+            outline: none;
+            resize: none;
+        }
+        .inputBox span {
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            padding: 5px 0;
+            font-size: 1.1em;
+            color: #fff;
+            pointer-events: none;
+            transition: 0.5s;
+            user-select: none;
+        }
+        .inputBox input:focus ~ span,
+        .inputBox input:not(:placeholder-shown) ~ span,
+        .inputBox textarea:focus ~ span,
+        .inputBox textarea:not(:placeholder-shown) ~ span {
+            color: crimson;
+            font-size: 0.9em;
+            transform: translateY(-24px);
+        }
+        .inputBox input[type="submit"] {
+            width: 100%;
+            background: crimson;
+            color: #222;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            user-select: none;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        .inputBox input[type="submit"]:hover {
+            background: #b00000;
+            transition: background-color 0.3s ease;
+        }
+        @media (max-width: 991px) {
+            .contact {
+                padding: 50px;
+            }
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contactInfo,
+            .contactForm {
+                width: 100%;
+                margin: 0 0 20px 0;
+            }
+            .contactForm {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav th:replace="~{Navigation::navbar()}"></nav>
+<section class="contact">
+    <div class="content">
+        <h2>Contact Us</h2>
+        <p>FoodFrenzy is a web-based application designed to revolutionize food industry management. With its intuitive interface, it streamlines operations by seamlessly managing customer data, inventory, and orders. This comprehensive solution ensures efficient decision-making and provides accessibility from any device, enhancing productivity in the dynamic food business landscape.</p>
+    </div>
+    <div class="container">
+        <div class="contactInfo">
+            <div class="box">
+                <div class="icon"><b></b><i class="fa-sharp fa-solid fa-location-dot"></i></div>
+                <div class="text">
+                    <h3>Address</h3>
+                    <p>A-142, Sector 92,<br>Noida,<br>22545521</p>
+                </div>
+            </div>
+            <div class="box">
+                <div class="icon"><b></b><i class="fa-solid fa-phone"></i></div>
+                <div class="text">
+                    <h3>Phone</h3>
+                    <p>8299173654</p>
+                </div>
+            </div>
+            <div class="box">
+                <div class="icon"><b></b><i class="fa-solid fa-envelope"></i></div>
+                <div class="text">
+                    <h3>Email</h3>
+                    <p>scanurag@gmail.com</p>
+                </div>
+            </div>
+            <h2 class="txt">Connect with us</h2>
+            <ul class="sci">
+                <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+            </ul>
+        </div>
+        <div class="contactForm">
+            <form>
+                <h2>Send Message</h2>
+                <div class="inputBox">
+                    <input type="text" name="fullname" required placeholder=" " />
+                    <span>Full Name</span>
+                </div>
+                <div class="inputBox">
+                    <input type="email" name="email" required placeholder=" " />
+                    <span>Email</span>
+                </div>
+                <div class="inputBox">
+                    <textarea name="message" required placeholder=" "></textarea>
+                    <span>Type your message...</span>
+                </div>
+                <div class="inputBox">
+                    <input type="submit" value="Send" />
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
